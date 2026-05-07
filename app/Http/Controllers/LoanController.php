@@ -73,6 +73,8 @@ class LoanController extends Controller
         $loan->loan_date = $request->loan_date;
         $loan->return_date = $request->return_date;
         $loan->status = 'borrowed'; // Status peminjaman 'borrowed'
+        $loan->record_id = uniqid(); // Bisa pakai uniqid() atau custom generator lainnya
+
         $loan->save();
 
         // Redirect ke halaman index dengan pesan sukses
@@ -110,10 +112,21 @@ class LoanController extends Controller
     }
     public function index()
     {
-        // Fetch the loans and pass them to the view
-        $loans = Loan::with('member', 'book')->get(); // Eager load related data (member and book)
+        // Fetch the loans and paginate them, showing 10 per page
+        $loans = Loan::with('member', 'book')
+            ->when(request('search'), function ($query) {
+                $query->whereHas('member', function ($q) {
+                    $q->where('name', 'like', '%' . request('search') . '%');
+                })
+                    ->orWhereHas('book', function ($q) {
+                        $q->where('title', 'like', '%' . request('search') . '%');
+                    });
+            })
+            ->paginate(10); // Paginate with 10 loans per page
+
         return view('loans.index', compact('loans'));
     }
+
     public function history()
     {
         // Mengambil semua data peminjaman dengan status 'returned' (pengembalian)

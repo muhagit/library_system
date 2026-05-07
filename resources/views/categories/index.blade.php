@@ -49,7 +49,7 @@
                         </div>
                         <div class="d-flex flex-column gap-2">
                             <a href="{{ route('categories.edit', $category->id) }}"
-                                class="btn btn-outline-primary btn-sm d-flex align-items-center justify-content-center"
+                                class="btn btn-warning btn-sm d-flex align-items-center justify-content-center"
                                 style="border-radius: 1.5rem; width: 100px;">
                                 <i class="bi bi-pencil-square me-1"></i> Edit
                             </a>
@@ -57,16 +57,25 @@
                                 onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit"
-                                    class="btn btn-danger btn-sm d-flex align-items-center justify-content-center"
+                                <button type="submit" class="btn btn-danger btn-sm d-flex align-items-center justify-content-center"
                                     style="border-radius: 1.5rem; width: 100px;">
                                     <i class="bi bi-trash-fill me-1"></i> Hapus
                                 </button>
                             </form>
                         </div>
-
                     </div>
                 @endforeach
+            </div>
+
+            {{-- Pagination Controls --}}
+            <div class="d-flex justify-content-between mt-4">
+                <div>
+                    Showing {{ $categories->firstItem() }} to {{ $categories->lastItem() }} of {{ $categories->total() }}
+                    entries
+                </div>
+                <div>
+                    {{ $categories->links('pagination::bootstrap-5') }}
+                </div>
             </div>
         @endif
     </div>

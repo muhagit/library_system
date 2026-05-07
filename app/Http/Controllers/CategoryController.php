@@ -12,7 +12,9 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::all();
+        // Paginate categories, 10 per page
+        $categories = Category::paginate(10); // Display 10 categories per page
+
         return view('categories.index', compact('categories'));
     }
 
@@ -40,15 +42,15 @@ class CategoryController extends Controller
     // app/Http/Controllers/CategoryController.php
 
     public function destroy($id)
-    {   
-    $category = Category::findOrFail($id);
+    {
+        $category = Category::findOrFail($id);
 
-    if ($category->books()->count() > 0) {
-        return redirect()->route('categories.index')->with('error', 'Kategori tidak bisa dihapus karena masih ada buku yang menggunakan kategori ini.');
-    }
+        if ($category->books()->count() > 0) {
+            return redirect()->route('categories.index')->with('error', 'Kategori tidak bisa dihapus karena masih ada buku yang menggunakan kategori ini.');
+        }
 
-    $category->delete();
-    return redirect()->route('categories.index')->with('success', 'Kategori berhasil dihapus');
+        $category->delete();
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil dihapus');
     }
     public function store(Request $request)
     {

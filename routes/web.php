@@ -10,7 +10,7 @@ use App\Http\Controllers\MemberController;
 
 // Halaman login (guest)
 Route::middleware('guest')->group(function () {
-    Route::get('/', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
 });
 
@@ -19,7 +19,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Semua route hanya untuk user yang sudah login
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::put('/loans/{id}', [LoanController::class, 'update'])->name('loans.update'); // Update peminjaman
     Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
